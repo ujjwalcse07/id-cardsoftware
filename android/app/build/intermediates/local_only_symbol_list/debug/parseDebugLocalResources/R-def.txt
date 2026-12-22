@@ -7,6 +7,9 @@ color cream_bg
 color cream_card
 color red_accent
 color white
+drawable bg_glass_card
+drawable bg_login_gradient
+drawable ic_id_card
 id btnAddStudent
 id btnLogin
 id btnLogout

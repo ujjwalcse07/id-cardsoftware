@@ -62,38 +62,38 @@ $user = requireWebAuth('operator');
                         <input type="text" id="stuName" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Date of Birth</label>
-                        <input type="date" id="stuDob" class="form-control">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="stuDob" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Father's Name</label>
-                        <input type="text" id="stuFather" class="form-control">
+                        <label>Father's Name *</label>
+                        <input type="text" id="stuFather" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Mother's Name</label>
-                        <input type="text" id="stuMother" class="form-control">
+                        <label>Mother's Name *</label>
+                        <input type="text" id="stuMother" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Class / Section</label>
-                        <input type="text" id="stuClass" class="form-control" placeholder="e.g. 5th A">
+                        <label>Class / Section *</label>
+                        <input type="text" id="stuClass" class="form-control" required placeholder="e.g. 5th A">
                     </div>
                     <div class="form-group">
-                        <label>Roll Number</label>
-                        <input type="text" id="stuRoll" class="form-control">
+                        <label>Roll Number *</label>
+                        <input type="text" id="stuRoll" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Mobile Number</label>
-                        <input type="text" id="stuMobile" class="form-control">
+                        <label>Mobile Number *</label>
+                        <input type="text" id="stuMobile" class="form-control" required>
                     </div>
                     <div class="form-group">
-                        <label>Blood Group</label>
+                        <label>Blood Group (Optional)</label>
                         <input type="text" id="stuBlood" class="form-control" placeholder="e.g. O+">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Address</label>
-                    <input type="text" id="stuAddress" class="form-control">
+                    <label>Address *</label>
+                    <input type="text" id="stuAddress" class="form-control" required>
                 </div>
 
                 <!-- Live Camera Capture -->

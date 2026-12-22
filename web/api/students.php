@@ -7,11 +7,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 try {
 $pdo = getDB();
+ensureSchema($pdo);
 $method = $_SERVER['REQUEST_METHOD'];
 
 if ($method === 'GET') {
     $schoolId   = isset($_GET['school_id']) ? (int)$_GET['school_id'] : 0;
     $operatorId = isset($_GET['operator_id']) ? (int)$_GET['operator_id'] : 0;
+    $status     = $_GET['status'] ?? '';
     $search     = trim($_GET['search'] ?? '');
     $today      = isset($_GET['today']) && $_GET['today'] == '1';
 
@@ -25,6 +27,11 @@ if ($method === 'GET') {
     if ($operatorId > 0) {
         $where[] = "st.operator_id = ?";
         $params[] = $operatorId;
+    }
+    if ($status === 'verified') {
+        $where[] = "st.is_verified = 1";
+    } elseif ($status === 'pending') {
+        $where[] = "st.is_verified = 0";
     }
     if ($today) {
         $where[] = "DATE(st.created_at) = CURDATE()";
@@ -71,6 +78,19 @@ if ($method === 'POST') {
         $stmt = $pdo->prepare("UPDATE students SET is_verified = ?, verified_by = ?, verified_at = NOW() WHERE id = ?");
         $stmt->execute([$status, $verifiedBy, $id]);
         jsonResponse(['success' => true, 'message' => $status ? 'Student verified' : 'Verification removed']);
+    }
+
+    if ($action === 'bulk_verify') {
+        $schoolId = (int)($input['school_id'] ?? 0);
+        $verifiedBy = (int)($input['verified_by'] ?? ($_SESSION['user']['id'] ?? 1));
+        if ($schoolId > 0) {
+            $stmt = $pdo->prepare("UPDATE students SET is_verified = 1, verified_by = ?, verified_at = NOW() WHERE school_id = ? AND is_verified = 0");
+            $stmt->execute([$verifiedBy, $schoolId]);
+        } else {
+            $stmt = $pdo->prepare("UPDATE students SET is_verified = 1, verified_by = ?, verified_at = NOW() WHERE is_verified = 0");
+            $stmt->execute([$verifiedBy]);
+        }
+        jsonResponse(['success' => true, 'message' => 'All pending students verified!']);
     }
 
     $id           = (int)($input['id'] ?? 0);

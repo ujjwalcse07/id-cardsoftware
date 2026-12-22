@@ -19,7 +19,8 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         session = new SessionManager(this);
         if (session.getUserId() > 0) {
-            startActivity(new Intent(this, DashboardActivity.class));
+            Class<?> target = "admin".equals(session.getUserRole()) ? AdminDashboardActivity.class : DashboardActivity.class;
+            startActivity(new Intent(this, target));
             finish();
             return;
         }
@@ -57,7 +58,8 @@ public class LoginActivity extends AppCompatActivity {
                                     user.optString("name"),
                                     user.optString("role")
                             );
-                            startActivity(new Intent(LoginActivity.this, DashboardActivity.class));
+                            Class<?> target = "admin".equals(user.optString("role")) ? AdminDashboardActivity.class : DashboardActivity.class;
+                            startActivity(new Intent(LoginActivity.this, target));
                             finish();
                         }
                     } else {

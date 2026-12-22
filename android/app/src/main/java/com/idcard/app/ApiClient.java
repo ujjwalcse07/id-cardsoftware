@@ -16,7 +16,7 @@ import java.util.concurrent.Executors;
 
 public class ApiClient {
     // TODO: Replace with your InfinityFree domain URL (e.g., "https://yourdomain.com/api/")
-    public static final String BASE_URL = "https://id-card.page.gd/api/";
+    public static final String BASE_URL = "https://id-cardsoftware.onrender.com/api/";
     private static final ExecutorService executor = Executors.newFixedThreadPool(4);
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 

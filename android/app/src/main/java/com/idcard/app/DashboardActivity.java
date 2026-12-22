@@ -30,7 +30,8 @@ public class DashboardActivity extends AppCompatActivity {
 
         session = new SessionManager(this);
         TextView tvWelcome = findViewById(R.id.tvWelcome);
-        tvWelcome.setText("Welcome, " + session.getUserName());
+        String roleLabel = "admin".equals(session.getUserRole()) ? "Admin: " : "Operator: ";
+        tvWelcome.setText(roleLabel + session.getUserName());
 
         spinnerSchool = findViewById(R.id.spinnerSchool);
         tvTodayCount = findViewById(R.id.tvTodayCount);
@@ -107,7 +108,18 @@ public class DashboardActivity extends AppCompatActivity {
             @Override
             public void onSuccess(JSONObject response) {
                 if (response.optBoolean("success", false)) {
-                    tvTodayCount.setText(String.valueOf(response.optInt("my_today_count", 0)));
+                    if ("admin".equals(session.getUserRole())) {
+                        JSONArray opStats = response.optJSONArray("operator_stats");
+                        int totalToday = 0;
+                        if (opStats != null) {
+                            for (int i = 0; i < opStats.length(); i++) {
+                                totalToday += opStats.optJSONObject(i).optInt("today_entries", 0);
+                            }
+                        }
+                        tvTodayCount.setText(String.valueOf(totalToday));
+                    } else {
+                        tvTodayCount.setText(String.valueOf(response.optInt("my_today_count", 0)));
+                    }
                 }
             }
 

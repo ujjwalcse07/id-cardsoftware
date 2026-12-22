@@ -109,8 +109,21 @@ public class AddStudentActivity extends AppCompatActivity {
 
     private void saveStudent() {
         String name = etName.getText().toString().trim();
-        if (name.isEmpty()) {
-            Toast.makeText(this, "Student Name is required", Toast.LENGTH_SHORT).show();
+        String dob = etDob.getText().toString().trim();
+        String father = etFather.getText().toString().trim();
+        String mother = etMother.getText().toString().trim();
+        String cls = etClass.getText().toString().trim();
+        String roll = etRoll.getText().toString().trim();
+        String mobile = etMobile.getText().toString().trim();
+        String address = etAddress.getText().toString().trim();
+
+        if (name.isEmpty() || dob.isEmpty() || father.isEmpty() || mother.isEmpty()
+                || cls.isEmpty() || roll.isEmpty() || mobile.isEmpty() || address.isEmpty()) {
+            Toast.makeText(this, "All fields except Blood Group are required!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (studentId == 0 && photoBase64.isEmpty()) {
+            Toast.makeText(this, "Please click student photo!", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -120,14 +133,14 @@ public class AddStudentActivity extends AppCompatActivity {
             body.put("school_id", schoolId);
             body.put("operator_id", session.getUserId());
             body.put("name", name);
-            body.put("dob", etDob.getText().toString().trim());
-            body.put("father_name", etFather.getText().toString().trim());
-            body.put("mother_name", etMother.getText().toString().trim());
-            body.put("class_section", etClass.getText().toString().trim());
-            body.put("roll_number", etRoll.getText().toString().trim());
-            body.put("mobile", etMobile.getText().toString().trim());
+            body.put("dob", dob);
+            body.put("father_name", father);
+            body.put("mother_name", mother);
+            body.put("class_section", cls);
+            body.put("roll_number", roll);
+            body.put("mobile", mobile);
             body.put("blood_group", etBlood.getText().toString().trim());
-            body.put("address", etAddress.getText().toString().trim());
+            body.put("address", address);
             if (!photoBase64.isEmpty()) {
                 body.put("photo_base64", photoBase64);
             }
