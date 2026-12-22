@@ -34,7 +34,7 @@
 22-->[androidx.core:core:1.9.0] C:\Users\ujjwa\.gradle\caches\9.0.0\transforms\df248eff6468529b0cd8975a902b8daa\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
 23
 24    <application
-24-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:8:5-27:19
+24-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:8:5-28:19
 25        android:allowBackup="true"
 25-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:9:9-35
 26        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
@@ -45,37 +45,39 @@
 29-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:10:9-39
 30        android:supportsRtl="true"
 30-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:11:9-35
-31        android:testOnly="true"
-32        android:theme="@style/Theme.IDCardApp"
-32-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:12:9-47
-33        android:usesCleartextTraffic="true" >
-33-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:13:9-44
-34        <activity
-34-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:15:9-22:20
-35            android:name="com.idcard.app.LoginActivity"
-35-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:16:13-42
-36            android:exported="true" >
-36-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:17:13-36
-37            <intent-filter>
-37-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:18:13-21:29
-38                <action android:name="android.intent.action.MAIN" />
-38-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:19:17-69
-38-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:19:25-66
-39
-40                <category android:name="android.intent.category.LAUNCHER" />
-40-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:20:17-77
-40-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:20:27-74
-41            </intent-filter>
-42        </activity>
-43        <activity android:name="com.idcard.app.DashboardActivity" />
-43-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:24:9-55
-43-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:24:19-52
+31        android:theme="@style/Theme.IDCardApp"
+31-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:12:9-47
+32        android:usesCleartextTraffic="true" >
+32-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:13:9-44
+33        <activity
+33-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:15:9-22:20
+34            android:name="com.idcard.app.LoginActivity"
+34-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:16:13-42
+35            android:exported="true" >
+35-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:17:13-36
+36            <intent-filter>
+36-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:18:13-21:29
+37                <action android:name="android.intent.action.MAIN" />
+37-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:19:17-69
+37-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:19:25-66
+38
+39                <category android:name="android.intent.category.LAUNCHER" />
+39-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:20:17-77
+39-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:20:27-74
+40            </intent-filter>
+41        </activity>
+42        <activity android:name="com.idcard.app.DashboardActivity" />
+42-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:24:9-55
+42-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:24:19-52
+43        <activity android:name="com.idcard.app.AdminDashboardActivity" />
+43-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:25:9-60
+43-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:25:19-57
 44        <activity android:name="com.idcard.app.AddStudentActivity" />
-44-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:25:9-56
-44-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:25:19-53
+44-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:26:9-56
+44-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:26:19-53
 45        <activity android:name="com.idcard.app.StudentListActivity" />
-45-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:26:9-57
-45-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:26:19-54
+45-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:27:9-57
+45-->D:\ID-Card\android\app\src\main\AndroidManifest.xml:27:19-54
 46
 47        <provider
 47-->[androidx.emoji2:emoji2:1.2.0] C:\Users\ujjwa\.gradle\caches\9.0.0\transforms\a29e5997d675714bfc91de868200ebdc\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20

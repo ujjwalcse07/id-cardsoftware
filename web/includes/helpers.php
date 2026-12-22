@@ -24,11 +24,17 @@ function ensureSchema(PDO $pdo): void {
             CREATE TABLE IF NOT EXISTS `backgrounds` (
                 `id` INT AUTO_INCREMENT PRIMARY KEY,
                 `name` VARCHAR(120) NOT NULL,
+                `orientation` ENUM('landscape','portrait') NOT NULL DEFAULT 'landscape',
                 `image_data` LONGTEXT NOT NULL,
                 `is_default` TINYINT(1) NOT NULL DEFAULT 0,
                 `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
         ");
+
+        $bgCols = $pdo->query("SHOW COLUMNS FROM `backgrounds`")->fetchAll(PDO::FETCH_COLUMN);
+        if (!in_array('orientation', $bgCols)) {
+            $pdo->exec("ALTER TABLE `backgrounds` ADD COLUMN `orientation` ENUM('landscape','portrait') NOT NULL DEFAULT 'landscape'");
+        }
 
         $cols = $pdo->query("SHOW COLUMNS FROM `schools`")->fetchAll(PDO::FETCH_COLUMN);
         if (!in_array('background_id', $cols)) {
@@ -37,17 +43,27 @@ function ensureSchema(PDO $pdo): void {
         if (!in_array('card_layout', $cols)) {
             $pdo->exec("ALTER TABLE `schools` ADD COLUMN `card_layout` LONGTEXT DEFAULT NULL");
         }
+        if (!in_array('card_orientation', $cols)) {
+            $pdo->exec("ALTER TABLE `schools` ADD COLUMN `card_orientation` ENUM('landscape','portrait') NOT NULL DEFAULT 'landscape'");
+        }
+        if (!in_array('school_code', $cols)) {
+            $pdo->exec("ALTER TABLE `schools` ADD COLUMN `school_code` VARCHAR(20) DEFAULT NULL");
+        }
 
         $stuCols = $pdo->query("SHOW COLUMNS FROM `students`")->fetchAll(PDO::FETCH_COLUMN);
         if (!in_array('custom_data', $stuCols)) {
             $pdo->exec("ALTER TABLE `students` ADD COLUMN `custom_data` LONGTEXT DEFAULT NULL");
         }
+        if (!in_array('unique_id', $stuCols)) {
+            $pdo->exec("ALTER TABLE `students` ADD COLUMN `unique_id` VARCHAR(40) DEFAULT NULL");
+        }
 
         $count = (int)$pdo->query("SELECT COUNT(*) FROM `backgrounds` WHERE `is_default` = 1")->fetchColumn();
-        if ($count === 0) {
-            $stmt = $pdo->prepare("INSERT INTO `backgrounds` (`name`, `image_data`, `is_default`) VALUES (?, ?, 1)");
+        if ($count < 40) {
+            $pdo->exec("DELETE FROM `backgrounds` WHERE `is_default` = 1");
+            $stmt = $pdo->prepare("INSERT INTO `backgrounds` (`name`, `orientation`, `image_data`, `is_default`) VALUES (?, ?, ?, 1)");
             foreach (getDefaultBackgrounds() as $bg) {
-                $stmt->execute([$bg['name'], $bg['image_url']]);
+                $stmt->execute([$bg['name'], $bg['orientation'], $bg['image_url']]);
             }
         }
     } catch (Throwable $e) {

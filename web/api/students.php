@@ -124,7 +124,14 @@ if ($method === 'POST') {
     } else {
         $stmt = $pdo->prepare("INSERT INTO students (school_id, operator_id, name, dob, father_name, mother_name, class_section, roll_number, mobile, address, blood_group, photo_path) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([$schoolId, $operatorId, $name, $dob, $fatherName, $motherName, $classSection, $rollNumber, $mobile, $address, $bloodGroup, $photoPath]);
-        jsonResponse(['success' => true, 'message' => 'Student added successfully', 'id' => (int)$pdo->lastInsertId(), 'photo_path' => $photoPath]);
+        $newId = (int)$pdo->lastInsertId();
+        $scStmt = $pdo->prepare("SELECT school_code FROM schools WHERE id = ?");
+        $scStmt->execute([$schoolId]);
+        $scCode = trim($scStmt->fetchColumn() ?: '');
+        if ($scCode === '') $scCode = 'SCH' . str_pad($schoolId, 2, '0', STR_PAD_LEFT);
+        $uniqueId = strtoupper($scCode) . '-' . str_pad($newId, 4, '0', STR_PAD_LEFT);
+        $pdo->prepare("UPDATE students SET unique_id = ? WHERE id = ?")->execute([$uniqueId, $newId]);
+        jsonResponse(['success' => true, 'message' => 'Student added successfully', 'id' => $newId, 'unique_id' => $uniqueId, 'photo_path' => $photoPath]);
     }
 }
 

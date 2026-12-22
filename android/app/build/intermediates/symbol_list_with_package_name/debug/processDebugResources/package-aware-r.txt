@@ -3174,6 +3174,10 @@ id bounceBoth
 id bounceEnd
 id bounceStart
 id btnAddStudent
+id btnAdminAddStudent
+id btnAdminLogout
+id btnAdminRefresh
+id btnAdminViewStudents
 id btnLogin
 id btnLogout
 id btnOpenCamera
@@ -3501,6 +3505,7 @@ id snapMargins
 id south
 id spacer
 id special_effects_controller_view_tag
+id spinnerAdminSchool
 id spinnerSchool
 id spline
 id split_action_bar
@@ -3569,8 +3574,12 @@ id transition_position
 id transition_scene_layoutid_cache
 id transition_transform
 id triangle
+id tvAdminToday
+id tvAdminWelcome
 id tvFormTitle
 id tvTodayCount
+id tvTotalReg
+id tvTotalVer
 id tvWelcome
 id unchecked
 id uniform
@@ -3710,6 +3719,7 @@ layout abc_search_view
 layout abc_select_dialog_material
 layout abc_tooltip
 layout activity_add_student
+layout activity_admin_dashboard
 layout activity_dashboard
 layout activity_login
 layout activity_student_list

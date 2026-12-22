@@ -1,79 +1,120 @@
 <?php
 /**
- * 12 Built-in Professional ID Card Background Templates (SVG Data URIs)
+ * 40 Built-in Professional ID Card Background Templates
+ * 20 Landscape (340x215) + 20 Portrait (215x340)
+ * Inspired by clean geometric, curved wave, and diagonal ribbon styles.
  */
 function getDefaultBackgrounds(): array {
-    $templates = [
-        [
-            'name' => 'Royal Blue Wave',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#FDFBF7"/><path d="M0,0 L340,0 L340,58 Q170,82 0,52 Z" fill="#1E3A8A"/><path d="M0,192 Q170,175 340,195 L340,215 L0,215 Z" fill="#DC2626"/></svg>'
-        ],
-        [
-            'name' => 'Crimson Executive',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#FFFFFF"/><rect width="340" height="54" fill="#111827"/><polygon points="0,54 340,54 340,66 0,58" fill="#DC2626"/><rect y="203" width="340" height="12" fill="#1E3A8A"/></svg>'
-        ],
-        [
-            'name' => 'Emerald Scholar',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#F8FAFC"/><path d="M0,0 L340,0 L340,62 C240,80 100,40 0,62 Z" fill="#065F46"/><rect y="205" width="340" height="10" fill="#10B981"/></svg>'
-        ],
-        [
-            'name' => 'Golden Cream Classic',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#FAF5EB"/><rect x="6" y="6" width="328" height="203" fill="none" stroke="#B45309" stroke-width="2" rx="8"/><rect width="340" height="52" fill="#78350F"/><rect y="52" width="340" height="4" fill="#F59E0B"/></svg>'
-        ],
-        [
-            'name' => 'Midnight Tech',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#0F172A"/><circle cx="310" cy="30" r="65" fill="#1E3A8A" opacity="0.5"/><circle cx="20" cy="200" r="55" fill="#DC2626" opacity="0.35"/><rect width="340" height="50" fill="#1E293B"/></svg>'
-        ],
-        [
-            'name' => 'Sunset Gradient',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF7ED"/><stop offset="100%" stop-color="#FFEDD5"/></linearGradient></defs><rect width="340" height="215" fill="url(#g6)"/><path d="M0,0 L340,0 L340,56 L0,56 Z" fill="#C2410C"/><rect y="205" width="340" height="10" fill="#EA580C"/></svg>'
-        ],
-        [
-            'name' => 'Teal Geometric',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#F0FDFA"/><polygon points="0,0 340,0 340,50 0,68" fill="#0F766E"/><polygon points="240,215 340,145 340,215" fill="#14B8A6" opacity="0.25"/></svg>'
-        ],
-        [
-            'name' => 'Maroon Heritage',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#FFFDF9"/><rect width="340" height="54" fill="#881337"/><rect y="54" width="340" height="5" fill="#FBBF24"/><rect y="205" width="340" height="10" fill="#881337"/></svg>'
-        ],
-        [
-            'name' => 'Indigo Stripes',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#EEF2FF"/><rect width="340" height="55" fill="#312E81"/><rect x="0" y="55" width="12" height="160" fill="#4F46E5"/><rect y="206" width="340" height="9" fill="#312E81"/></svg>'
-        ],
-        [
-            'name' => 'Coral Modern',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#FFFFFF"/><path d="M0,0 L340,0 L340,60 Q250,40 170,60 T0,60 Z" fill="#E11D48"/><rect y="206" width="340" height="9" fill="#111827"/></svg>'
-        ],
-        [
-            'name' => 'Slate Minimal',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#F8FAFC"/><rect width="340" height="50" fill="#334155"/><rect x="10" y="60" width="320" height="145" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/></svg>'
-        ],
-        [
-            'name' => 'Violet Prism',
-            'svg'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 215"><rect width="340" height="215" fill="#FAF5FF"/><polygon points="0,0 340,0 340,64 0,48" fill="#5B21B6"/><polygon points="0,215 110,180 340,215" fill="#7C3AED" opacity="0.2"/></svg>'
-        ],
+    $palettes = [
+        ['Azure Wave',       '#1D4ED8', '#38BDF8', '#F8FAFC'],
+        ['Emerald Geometric','#047857', '#84CC16', '#FFFFFF'],
+        ['Ocean Ribbon',     '#0284C7', '#BAE6FD', '#FFFFFF'],
+        ['Royal Blue Arc',   '#1E3A8A', '#60A5FA', '#FDFBF7'],
+        ['Crimson Executive','#B91C1C', '#FCA5A5', '#FFFFFF'],
+        ['Teal Prism',       '#0F766E', '#2DD4BF', '#F0FDFA'],
+        ['Indigo Diagonal',  '#3730A3', '#818CF8', '#EEF2FF'],
+        ['Amber Classic',    '#B45309', '#FBBF24', '#FAF5EB'],
+        ['Violet Modern',    '#6D28D9', '#C084FC', '#FAF5FF'],
+        ['Slate Corporate',  '#1E293B', '#64748B', '#F8FAFC'],
+        ['Rose Curve',       '#BE123C', '#FB7185', '#FFF1F2'],
+        ['Forest Split',     '#166534', '#4ADE80', '#F0FDF4'],
+        ['Cobalt Tech',      '#1E40AF', '#22D3EE', '#F0F9FF'],
+        ['Maroon Gold',      '#881337', '#F59E0B', '#FFFDF9'],
+        ['Cyan Breeze',      '#0E7490', '#67E8F9', '#ECFEFF'],
+        ['Plum Gradient',    '#701A75', '#E879F9', '#FDF4FF'],
+        ['Navy Crimson',     '#0F172A', '#DC2626', '#FDFBF7'],
+        ['Mint Fresh',       '#059669', '#6EE7B7', '#FFFFFF'],
+        ['Steel Blue',       '#334155', '#38BDF8', '#F1F5F9'],
+        ['Sunset Coral',     '#C2410C', '#FB923C', '#FFF7ED'],
     ];
 
-    foreach ($templates as &$t) {
-        $t['image_url'] = 'data:image/svg+xml;base64,' . base64_encode($t['svg']);
+    $list = [];
+
+    // 20 Landscape Templates (340 x 215)
+    foreach ($palettes as $idx => [$name, $c1, $c2, $bg]) {
+        $style = $idx % 4;
+        if ($style === 0) {
+            // Smooth top & bottom curved waves
+            $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 215'><rect width='340' height='215' fill='{$bg}'/><path d='M0,0 L340,0 L340,56 Q170,84 0,48 Z' fill='{$c2}' opacity='0.65'/><path d='M0,0 L340,0 L340,46 Q170,74 0,40 Z' fill='{$c1}'/><path d='M0,196 Q170,176 340,198 L340,215 L0,215 Z' fill='{$c1}'/></svg>";
+        } elseif ($style === 1) {
+            // Geometric polygon corners
+            $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 215'><rect width='340' height='215' fill='{$bg}'/><polygon points='0,0 340,0 340,42 180,68 0,46' fill='{$c1}'/><polygon points='0,0 210,0 120,56 0,38' fill='{$c2}' opacity='0.45'/><polygon points='0,215 110,185 0,170' fill='{$c2}' opacity='0.8'/><polygon points='210,215 340,182 340,215' fill='{$c1}'/></svg>";
+        } elseif ($style === 2) {
+            // Diagonal ribbon accent
+            $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 215'><rect width='340' height='215' fill='{$bg}'/><rect width='340' height='50' fill='{$c1}'/><polygon points='250,0 340,0 340,130 200,215 155,215' fill='{$c2}' opacity='0.3'/><rect y='205' width='340' height='10' fill='{$c1}'/></svg>";
+        } else {
+            // Clean dual-tone arc
+            $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 215'><rect width='340' height='215' fill='{$bg}'/><circle cx='310' cy='25' r='85' fill='{$c2}' opacity='0.35'/><path d='M0,0 L340,0 L340,54 L0,54 Z' fill='{$c1}'/><rect y='54' width='340' height='4' fill='{$c2}'/><rect y='205' width='340' height='10' fill='{$c1}'/></svg>";
+        }
+        $list[] = [
+            'name'        => $name . ' (Landscape)',
+            'orientation' => 'landscape',
+            'image_url'   => 'data:image/svg+xml;base64,' . base64_encode($svg)
+        ];
     }
-    return $templates;
+
+    // 20 Portrait Templates (215 x 340)
+    foreach ($palettes as $idx => [$name, $c1, $c2, $bg]) {
+        $style = $idx % 4;
+        if ($style === 0) {
+            // Smooth top & bottom curved waves (Portrait)
+            $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 215 340'><rect width='215' height='340' fill='{$bg}'/><path d='M0,0 L215,0 L215,78 Q107,108 0,72 Z' fill='{$c2}' opacity='0.65'/><path d='M0,0 L215,0 L215,66 Q107,96 0,60 Z' fill='{$c1}'/><path d='M0,315 Q107,292 215,318 L215,340 L0,340 Z' fill='{$c1}'/></svg>";
+        } elseif ($style === 1) {
+            // Geometric polygon corners (Portrait)
+            $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 215 340'><rect width='215' height='340' fill='{$bg}'/><polygon points='0,0 215,0 215,62 107,88 0,62' fill='{$c1}'/><polygon points='0,0 135,0 80,75 0,52' fill='{$c2}' opacity='0.45'/><polygon points='0,340 85,310 0,295' fill='{$c2}' opacity='0.8'/><polygon points='115,340 215,305 215,340' fill='{$c1}'/></svg>";
+        } elseif ($style === 2) {
+            // Diagonal ribbon accent (Portrait)
+            $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 215 340'><rect width='215' height='340' fill='{$bg}'/><rect width='215' height='68' fill='{$c1}'/><polygon points='140,0 215,0 215,190 95,340 55,340' fill='{$c2}' opacity='0.28'/><rect y='326' width='215' height='14' fill='{$c1}'/></svg>";
+        } else {
+            // Clean dual-tone arc (Portrait)
+            $svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 215 340'><rect width='215' height='340' fill='{$bg}'/><circle cx='185' cy='40' r='75' fill='{$c2}' opacity='0.35'/><rect width='215' height='68' fill='{$c1}'/><rect y='68' width='215' height='5' fill='{$c2}'/><rect y='326' width='215' height='14' fill='{$c1}'/></svg>";
+        }
+        $list[] = [
+            'name'        => $name . ' (Portrait)',
+            'orientation' => 'portrait',
+            'image_url'   => 'data:image/svg+xml;base64,' . base64_encode($svg)
+        ];
+    }
+
+    return $list;
 }
 
-function getDefaultCardLayout(): array {
+function getDefaultCardLayout(string $orientation = 'landscape'): array {
+    if ($orientation === 'portrait') {
+        return [
+            'school_name'   => ['x' => 12, 'y' => 10,  'size' => 13, 'color' => '#FFFFFF', 'bold' => true,  'visible' => true],
+            'school_addr'   => ['x' => 12, 'y' => 28,  'size' => 9,  'color' => '#E2E8F0', 'bold' => false, 'visible' => true],
+            'custom_text'   => ['x' => 12, 'y' => 44,  'size' => 9,  'color' => '#FDE047', 'bold' => true,  'visible' => true, 'text' => 'IDENTITY CARD'],
+            'photo'         => ['x' => 68, 'y' => 78,  'size' => 78, 'color' => '#1E3A8A', 'bold' => false, 'visible' => true],
+            'unique_id'     => ['x' => 58, 'y' => 172, 'size' => 10, 'color' => '#DC2626', 'bold' => true,  'visible' => true],
+            'name'          => ['x' => 16, 'y' => 190, 'size' => 13, 'color' => '#0F172A', 'bold' => true,  'visible' => true],
+            'father_name'   => ['x' => 16, 'y' => 210, 'size' => 9,  'color' => '#334155', 'bold' => false, 'visible' => true],
+            'mother_name'   => ['x' => 16, 'y' => 224, 'size' => 9,  'color' => '#334155', 'bold' => false, 'visible' => true],
+            'dob'           => ['x' => 16, 'y' => 238, 'size' => 9,  'color' => '#334155', 'bold' => false, 'visible' => true],
+            'class_section' => ['x' => 16, 'y' => 252, 'size' => 9,  'color' => '#1E3A8A', 'bold' => true,  'visible' => true],
+            'roll_number'   => ['x' => 120,'y' => 252, 'size' => 9,  'color' => '#DC2626', 'bold' => true,  'visible' => true],
+            'mobile'        => ['x' => 16, 'y' => 266, 'size' => 9,  'color' => '#334155', 'bold' => false, 'visible' => true],
+            'blood_group'   => ['x' => 140,'y' => 266, 'size' => 9,  'color' => '#DC2626', 'bold' => true,  'visible' => true],
+            'address'       => ['x' => 16, 'y' => 282, 'size' => 8,  'color' => '#475569', 'bold' => false, 'visible' => true],
+            'qr_code'       => ['x' => 158,'y' => 274, 'size' => 44, 'color' => '#0F172A', 'bold' => false, 'visible' => true],
+        ];
+    }
+
     return [
-        'school_name'   => ['x' => 12,  'y' => 10,  'size' => 13, 'color' => '#FFFFFF', 'visible' => true],
-        'school_addr'   => ['x' => 12,  'y' => 28,  'size' => 9,  'color' => '#E5E7EB', 'visible' => true],
-        'photo'         => ['x' => 14,  'y' => 68,  'size' => 78, 'color' => '#1E3A8A', 'visible' => true],
-        'name'          => ['x' => 105, 'y' => 68,  'size' => 13, 'color' => '#111827', 'visible' => true],
-        'father_name'   => ['x' => 105, 'y' => 86,  'size' => 10, 'color' => '#374151', 'visible' => true],
-        'mother_name'   => ['x' => 105, 'y' => 101, 'size' => 10, 'color' => '#374151', 'visible' => true],
-        'dob'           => ['x' => 105, 'y' => 116, 'size' => 10, 'color' => '#374151', 'visible' => true],
-        'class_section' => ['x' => 105, 'y' => 131, 'size' => 10, 'color' => '#1E3A8A', 'visible' => true],
-        'roll_number'   => ['x' => 210, 'y' => 131, 'size' => 10, 'color' => '#DC2626', 'visible' => true],
-        'mobile'        => ['x' => 105, 'y' => 146, 'size' => 10, 'color' => '#374151', 'visible' => true],
-        'blood_group'   => ['x' => 235, 'y' => 146, 'size' => 10, 'color' => '#DC2626', 'visible' => true],
-        'address'       => ['x' => 14,  'y' => 164, 'size' => 9,  'color' => '#374151', 'visible' => true],
-        'qr_code'       => ['x' => 282, 'y' => 148, 'size' => 44, 'color' => '#111827', 'visible' => true],
+        'school_name'   => ['x' => 12,  'y' => 8,   'size' => 13, 'color' => '#FFFFFF', 'bold' => true,  'visible' => true],
+        'school_addr'   => ['x' => 12,  'y' => 25,  'size' => 9,  'color' => '#E2E8F0', 'bold' => false, 'visible' => true],
+        'custom_text'   => ['x' => 230, 'y' => 12,  'size' => 9,  'color' => '#FDE047', 'bold' => true,  'visible' => true, 'text' => 'STUDENT ID'],
+        'photo'         => ['x' => 14,  'y' => 64,  'size' => 74, 'color' => '#1E3A8A', 'bold' => false, 'visible' => true],
+        'unique_id'     => ['x' => 14,  'y' => 154, 'size' => 9,  'color' => '#DC2626', 'bold' => true,  'visible' => true],
+        'name'          => ['x' => 102, 'y' => 64,  'size' => 13, 'color' => '#0F172A', 'bold' => true,  'visible' => true],
+        'father_name'   => ['x' => 102, 'y' => 83,  'size' => 10, 'color' => '#334155', 'bold' => false, 'visible' => true],
+        'mother_name'   => ['x' => 102, 'y' => 98,  'size' => 10, 'color' => '#334155', 'bold' => false, 'visible' => true],
+        'dob'           => ['x' => 102, 'y' => 113, 'size' => 10, 'color' => '#334155', 'bold' => false, 'visible' => true],
+        'class_section' => ['x' => 102, 'y' => 128, 'size' => 10, 'color' => '#1E3A8A', 'bold' => true,  'visible' => true],
+        'roll_number'   => ['x' => 205, 'y' => 128, 'size' => 10, 'color' => '#DC2626', 'bold' => true,  'visible' => true],
+        'mobile'        => ['x' => 102, 'y' => 143, 'size' => 10, 'color' => '#334155', 'bold' => false, 'visible' => true],
+        'blood_group'   => ['x' => 225, 'y' => 143, 'size' => 10, 'color' => '#DC2626', 'bold' => true,  'visible' => true],
+        'address'       => ['x' => 14,  'y' => 172, 'size' => 9,  'color' => '#475569', 'bold' => false, 'visible' => true],
+        'qr_code'       => ['x' => 282, 'y' => 150, 'size' => 44, 'color' => '#0F172A', 'bold' => false, 'visible' => true],
     ];
 }

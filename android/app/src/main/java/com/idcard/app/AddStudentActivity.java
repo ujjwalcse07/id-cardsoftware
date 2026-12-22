@@ -89,6 +89,11 @@ public class AddStudentActivity extends AppCompatActivity {
             etMobile.setText(getIntent().getStringExtra("mobile"));
             etBlood.setText(getIntent().getStringExtra("blood_group"));
             etAddress.setText(getIntent().getStringExtra("address"));
+
+            String photoPath = getIntent().getStringExtra("photo_path");
+            if (photoPath != null && !photoPath.isEmpty()) {
+                loadRemotePhoto(photoPath);
+            }
         }
 
         btnCamera.setOnClickListener(v -> {
@@ -105,6 +110,21 @@ public class AddStudentActivity extends AppCompatActivity {
     private void openCamera() {
         Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         cameraLauncher.launch(intent);
+    }
+
+    private void loadRemotePhoto(String photoPath) {
+        new Thread(() -> {
+            try {
+                String rootUrl = ApiClient.BASE_URL.replace("/api/", "/");
+                java.net.URL url = new java.net.URL(rootUrl + photoPath);
+                java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
+                conn.setRequestProperty("User-Agent", "Mozilla/5.0");
+                Bitmap bmp = android.graphics.BitmapFactory.decodeStream(conn.getInputStream());
+                if (bmp != null) {
+                    runOnUiThread(() -> ivPhoto.setImageBitmap(bmp));
+                }
+            } catch (Exception ignored) {}
+        }).start();
     }
 
     private void saveStudent() {

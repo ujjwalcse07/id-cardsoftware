@@ -8,12 +8,12 @@
         "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\layout\\activity_dashboard.xml"
     },
     {
-        "merged": "com.idcard.app-debug-32:/layout_activity_login.xml.flat",
-        "source": "com.idcard.app-main-34:/layout/activity_login.xml"
-    },
-    {
         "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\layout_activity_student_list.xml.flat",
         "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\layout\\activity_student_list.xml"
+    },
+    {
+        "merged": "com.idcard.app-debug-32:/layout_activity_admin_dashboard.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_admin_dashboard.xml"
     },
     {
         "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\drawable_ic_id_card.xml.flat",

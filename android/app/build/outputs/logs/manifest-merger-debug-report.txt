@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:2:1-29:12
-INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:2:1-29:12
-INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:2:1-29:12
-INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:2:1-29:12
+ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:2:1-30:12
+INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:2:1-30:12
+INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:2:1-30:12
+INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:2:1-30:12
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\ujjwa\.gradle\caches\9.0.0\transforms\d0558ff6a690d2184f06df245aa62f59\transformed\material-1.11.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\ujjwa\.gradle\caches\9.0.0\transforms\dfb20604bb7d83ad0e537af797f3ae37\transformed\constraintlayout-2.1.4\AndroidManifest.xml:2:1-11:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\ujjwa\.gradle\caches\9.0.0\transforms\f998d58ac353259b1921de1cceeb592e\transformed\jetified-appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
@@ -69,8 +69,8 @@ ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:6:5-85
 	android:name
 		ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:6:19-57
 application
-ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:8:5-27:19
-INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:8:5-27:19
+ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:8:5-28:19
+INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:8:5-28:19
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\ujjwa\.gradle\caches\9.0.0\transforms\d0558ff6a690d2184f06df245aa62f59\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\ujjwa\.gradle\caches\9.0.0\transforms\d0558ff6a690d2184f06df245aa62f59\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] C:\Users\ujjwa\.gradle\caches\9.0.0\transforms\dfb20604bb7d83ad0e537af797f3ae37\transformed\constraintlayout-2.1.4\AndroidManifest.xml:9:5-20
@@ -121,14 +121,18 @@ activity#com.idcard.app.DashboardActivity
 ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:24:9-55
 	android:name
 		ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:24:19-52
+activity#com.idcard.app.AdminDashboardActivity
+ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:25:9-60
+	android:name
+		ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:25:19-57
 activity#com.idcard.app.AddStudentActivity
-ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:25:9-56
+ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:26:9-56
 	android:name
-		ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:25:19-53
+		ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:26:19-53
 activity#com.idcard.app.StudentListActivity
-ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:26:9-57
+ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:27:9-57
 	android:name
-		ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:26:19-54
+		ADDED from D:\ID-Card\android\app\src\main\AndroidManifest.xml:27:19-54
 uses-sdk
 INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from D:\ID-Card\android\app\src\main\AndroidManifest.xml

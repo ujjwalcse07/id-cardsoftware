@@ -29,6 +29,7 @@ if ($method === 'POST') {
     $name = trim($input['name'] ?? '');
     $address = trim($input['address'] ?? '');
     $contact_phone = trim($input['contact_phone'] ?? '');
+    $school_code = strtoupper(trim($input['school_code'] ?? ''));
     $fields = $input['required_fields'] ?? array_keys(getAllIdCardFields());
     if (is_string($fields)) {
         $fields = json_decode($fields, true) ?: array_keys(getAllIdCardFields());
@@ -40,12 +41,12 @@ if ($method === 'POST') {
     }
 
     if ($id > 0) {
-        $stmt = $pdo->prepare("UPDATE schools SET name = ?, address = ?, contact_phone = ?, required_fields = ? WHERE id = ?");
-        $stmt->execute([$name, $address, $contact_phone, $fieldsJson, $id]);
+        $stmt = $pdo->prepare("UPDATE schools SET name = ?, address = ?, contact_phone = ?, school_code = ?, required_fields = ? WHERE id = ?");
+        $stmt->execute([$name, $address, $contact_phone, $school_code ?: null, $fieldsJson, $id]);
         jsonResponse(['success' => true, 'message' => 'School updated', 'id' => $id]);
     } else {
-        $stmt = $pdo->prepare("INSERT INTO schools (name, address, contact_phone, required_fields) VALUES (?, ?, ?, ?)");
-        $stmt->execute([$name, $address, $contact_phone, $fieldsJson]);
+        $stmt = $pdo->prepare("INSERT INTO schools (name, address, contact_phone, school_code, required_fields) VALUES (?, ?, ?, ?, ?)");
+        $stmt->execute([$name, $address, $contact_phone, $school_code ?: null, $fieldsJson]);
         jsonResponse(['success' => true, 'message' => 'School added', 'id' => (int)$pdo->lastInsertId()]);
     }
 }

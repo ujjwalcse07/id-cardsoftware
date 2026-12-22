@@ -6,8 +6,8 @@ $pdo = getDB();
 ensureSchema($pdo);
 $schoolId = isset($_GET['school_id']) ? (int)$_GET['school_id'] : 0;
 
-$sql = "SELECT st.*, sc.name AS school_name, sc.address AS school_address,
-               sc.card_layout, bg.image_data AS bg_image
+$sql = "SELECT st.*, sc.name AS school_name, sc.address AS school_address, sc.school_code,
+               sc.card_orientation, sc.card_layout, bg.image_data AS bg_image
         FROM students st
         JOIN schools sc ON sc.id = st.school_id
         LEFT JOIN backgrounds bg ON bg.id = sc.background_id";
@@ -22,8 +22,8 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $students = $stmt->fetchAll();
 
-$defaultBg = getDefaultBackgrounds()[0]['image_url'];
-$defaultLayout = getDefaultCardLayout();
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$baseHost = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -47,6 +47,7 @@ $defaultLayout = getDefaultCardLayout();
             overflow: hidden;
             page-break-inside: avoid;
         }
+        .id-card.portrait { width: 215px; height: 340px; }
         .id-field { position: absolute; white-space: nowrap; }
         @media print { .no-print { display: none; } body { margin: 0; } }
     </style>
@@ -59,14 +60,22 @@ $defaultLayout = getDefaultCardLayout();
 
     <div class="cards-grid">
         <?php foreach ($students as $s):
+            $ori = ($s['card_orientation'] ?? 'landscape') === 'portrait' ? 'portrait' : 'landscape';
+            $defaultBg = '';
+            foreach (getDefaultBackgrounds() as $b) {
+                if ($b['orientation'] === $ori) { $defaultBg = $b['image_url']; break; }
+            }
             $bg = !empty($s['bg_image']) ? $s['bg_image'] : $defaultBg;
-            $layout = !empty($s['card_layout']) ? (json_decode($s['card_layout'], true) ?: $defaultLayout) : $defaultLayout;
-            $qrData = urlencode("ID:" . $s['id'] . " | " . $s['name'] . " | Roll:" . $s['roll_number']);
-            $qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=" . $qrData;
+            $layout = !empty($s['card_layout']) ? (json_decode($s['card_layout'], true) ?: getDefaultCardLayout($ori)) : getDefaultCardLayout($ori);
+
+            $uid = $s['unique_id'] ?: ('SCH' . str_pad($s['school_id'], 2, '0', STR_PAD_LEFT) . '-' . str_pad($s['id'], 4, '0', STR_PAD_LEFT));
+            $verifyUrl = $baseHost . dirname($_SERVER['PHP_SELF']) . '/verify.php?uid=' . urlencode($uid);
+            $qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=" . urlencode($verifyUrl);
 
             $values = [
                 'school_name'   => $s['school_name'],
                 'school_addr'   => $s['school_address'],
+                'unique_id'     => 'ID: ' . $uid,
                 'name'          => $s['name'],
                 'father_name'   => 'Father: ' . ($s['father_name'] ?: '-'),
                 'mother_name'   => 'Mother: ' . ($s['mother_name'] ?: '-'),
@@ -78,7 +87,7 @@ $defaultLayout = getDefaultCardLayout();
                 'address'       => 'Addr: ' . ($s['address'] ?: '-'),
             ];
         ?>
-            <div class="id-card" style="background-image: url('<?= htmlspecialchars($bg) ?>');">
+            <div class="id-card <?= $ori ?>" style="background-image: url('<?= htmlspecialchars($bg) ?>');">
                 <?php foreach ($layout as $key => $cfg):
                     if (empty($cfg['visible'])) continue;
                     $x = (int)($cfg['x'] ?? 0);
@@ -94,9 +103,9 @@ $defaultLayout = getDefaultCardLayout();
                     elseif ($key === 'qr_code'): ?>
                         <img src="<?= $qrUrl ?>" class="id-field" style="left:<?=$x?>px; top:<?=$y?>px; width:<?=$size?>px; height:<?=$size?>px; background:#fff; padding:2px; border-radius:3px;">
                     <?php else:
-                        $val = $values[$key] ?? '';
+                        $val = ($key === 'custom_text') ? ($cfg['text'] ?? '') : ($values[$key] ?? '');
                         if ($val === '') continue;
-                        $fw = ($key === 'name' || $key === 'school_name') ? '700' : '500'; ?>
+                        $fw = !empty($cfg['bold']) ? '700' : '500'; ?>
                         <div class="id-field" style="left:<?=$x?>px; top:<?=$y?>px; font-size:<?=$size?>px; color:<?=$color?>; font-weight:<?=$fw?>;">
                             <?= htmlspecialchars($val) ?>
                         </div>

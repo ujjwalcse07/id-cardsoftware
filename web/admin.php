@@ -93,6 +93,10 @@ $allFields = getAllIdCardFields();
                             <input type="text" id="schoolName" class="form-control" required>
                         </div>
                         <div class="form-group">
+                            <label>School Unique Code (e.g. DAV, SXS)</label>
+                            <input type="text" id="schoolCode" class="form-control" placeholder="e.g. DAV">
+                        </div>
+                        <div class="form-group">
                             <label>Contact Phone</label>
                             <input type="text" id="schoolPhone" class="form-control">
                         </div>
@@ -409,6 +413,7 @@ $allFields = getAllIdCardFields();
             body: JSON.stringify({
                 id: document.getElementById('schoolId').value,
                 name: document.getElementById('schoolName').value,
+                school_code: document.getElementById('schoolCode').value,
                 address: document.getElementById('schoolAddress').value,
                 contact_phone: document.getElementById('schoolPhone').value,
                 required_fields: fields
