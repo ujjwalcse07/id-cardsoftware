@@ -3,11 +3,11 @@
  * Database & App Configuration
  * Update these values for InfinityFree hosting or local XAMPP/WAMP.
  */
-define('DB_HOST', 'localhost');
-define('DB_PORT', '3306');
-define('DB_NAME', 'id_card_db');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_HOST', 'mysql-3ea827be-ujjwalcse07.d.aivencloud.com');
+define('DB_PORT', '25166');
+define('DB_NAME', 'defaultdb');
+define('DB_USER', 'avnadmin');
+define('DB_PASS', 'AVNS_PwFtd4H5dr9tAxx_73_');
 
 define('APP_NAME', 'ID Card Portal');
 define('UPLOAD_DIR', __DIR__ . '/../uploads/photos/');
