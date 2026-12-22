@@ -43,9 +43,16 @@ $user = requireWebAuth('operator');
                 <p style="font-size:0.85rem; color:var(--muted-text); margin-top:4px;">Search & edit student details</p>
             </div>
             <div class="stat-box red">
-                <h3>Today's Entry Count</h3>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>Today's Entry Count</h3>
+                    <button class="btn btn-cream btn-sm" onclick="loadTodayCount()">↻ Refresh</button>
+                </div>
                 <div class="number" id="todayCountBox">0</div>
-                <p style="font-size:0.85rem; color:var(--muted-text); margin-top:4px;">Entries made by you today</p>
+                <p style="font-size:0.85rem; color:var(--muted-text); margin-top:4px;">
+                    Verified: <strong id="todayVerBox" style="color:var(--blue-primary);">0</strong> |
+                    Pending: <strong id="todayPenBox" style="color:var(--red-accent);">0</strong>
+                </p>
+                <button class="btn btn-blue-light btn-sm" style="margin-top:8px;" onclick="showSection('stats')">View Date-Wise Report</button>
             </div>
         </div>
 
@@ -138,6 +145,28 @@ $user = requireWebAuth('operator');
                 </table>
             </div>
         </div>
+
+        <!-- OPERATOR DATE-WISE STATS SECTION -->
+        <div id="section-stats" class="card hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="color:var(--blue-primary);">My Date-Wise Work Report (Last 5 Days)</h3>
+                <button class="btn btn-cream btn-sm" onclick="loadTodayCount()">↻ Refresh</button>
+            </div>
+            <div class="table-wrap" style="margin-bottom:16px;">
+                <table>
+                    <thead><tr><th>Date</th><th>Total</th><th>Verified</th><th>Pending</th></tr></thead>
+                    <tbody id="opMy5DaysBody"></tbody>
+                </table>
+            </div>
+            <div class="card card-cream" style="margin-bottom:0;">
+                <h4 style="margin-bottom:8px;">Check Any Custom Date</h4>
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <input type="date" id="myCustomDate" class="form-control" style="max-width:200px;">
+                    <button class="btn btn-blue btn-sm" onclick="checkMyCustomDate()">Check</button>
+                    <span id="myCustomResult" style="font-weight:600;"></span>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -148,7 +177,9 @@ $user = requireWebAuth('operator');
         function showSection(sec) {
             document.getElementById('section-add').classList.toggle('hidden', sec !== 'add');
             document.getElementById('section-list').classList.toggle('hidden', sec !== 'list');
+            document.getElementById('section-stats').classList.toggle('hidden', sec !== 'stats');
             if (sec === 'list') loadStudents();
+            if (sec === 'stats') loadTodayCount();
         }
 
         async function loadSchools() {
@@ -166,7 +197,23 @@ $user = requireWebAuth('operator');
             const data = await res.json();
             if (data.success) {
                 document.getElementById('todayCountBox').innerText = data.my_today_count;
+                document.getElementById('todayVerBox').innerText = data.my_today_verified || 0;
+                document.getElementById('todayPenBox').innerText = data.my_today_pending || 0;
+                const b5 = document.getElementById('opMy5DaysBody');
+                b5.innerHTML = '';
+                (data.my_last_5_days || []).forEach(d => {
+                    b5.innerHTML += `<tr><td>${esc(d.entry_date)}</td><td><b>${d.total}</b></td><td style="color:#1E3A8A;">${d.verified}</td><td style="color:#DC2626;">${d.pending}</td></tr>`;
+                });
             }
+        }
+
+        async function checkMyCustomDate() {
+            const dt = document.getElementById('myCustomDate').value;
+            if (!dt) return;
+            const res = await fetch(`api/analytics.php?operator_id=${operatorId}&custom_date=${dt}`);
+            const data = await res.json();
+            const c = data.custom_date_stats || {};
+            document.getElementById('myCustomResult').innerText = `Total: ${c.total || 0} | Verified: ${c.verified || 0} | Pending: ${c.pending || 0}`;
         }
 
         function onSchoolChange() {

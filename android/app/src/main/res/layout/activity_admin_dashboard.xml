@@ -134,10 +134,38 @@
         android:id="@+id/btnAdminRefresh"
         android:layout_width="match_parent"
         android:layout_height="50dp"
+        android:layout_marginBottom="14dp"
         android:backgroundTint="@color/red_accent"
         android:text="Refresh Analytics"
         android:textColor="@color/white"
         app:cornerRadius="12dp" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="12dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="School &amp; Operator Live Summary"
+                android:textColor="@color/blue_primary"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            <TextView
+                android:id="@+id/tvAdminSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Loading..."
+                android:textColor="@color/black_text"
+                android:textSize="13sp"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
 </LinearLayout>
 </ScrollView>

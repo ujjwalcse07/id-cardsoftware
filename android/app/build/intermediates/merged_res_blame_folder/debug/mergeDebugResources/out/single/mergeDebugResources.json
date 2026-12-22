@@ -1,34 +1,38 @@
 [
     {
-        "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\layout_activity_add_student.xml.flat",
-        "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\layout\\activity_add_student.xml"
+        "merged": "com.idcard.app-debug-32:/layout_item_student.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/item_student.xml"
     },
     {
-        "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\layout_activity_dashboard.xml.flat",
-        "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\layout\\activity_dashboard.xml"
+        "merged": "com.idcard.app-debug-32:/layout_activity_add_student.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_add_student.xml"
     },
     {
-        "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\layout_activity_student_list.xml.flat",
-        "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\layout\\activity_student_list.xml"
+        "merged": "com.idcard.app-debug-32:/drawable_ic_id_card.xml.flat",
+        "source": "com.idcard.app-main-34:/drawable/ic_id_card.xml"
+    },
+    {
+        "merged": "com.idcard.app-debug-32:/layout_activity_login.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.idcard.app-debug-32:/drawable_bg_glass_card.xml.flat",
+        "source": "com.idcard.app-main-34:/drawable/bg_glass_card.xml"
     },
     {
         "merged": "com.idcard.app-debug-32:/layout_activity_admin_dashboard.xml.flat",
         "source": "com.idcard.app-main-34:/layout/activity_admin_dashboard.xml"
     },
     {
-        "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\drawable_ic_id_card.xml.flat",
-        "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\drawable\\ic_id_card.xml"
+        "merged": "com.idcard.app-debug-32:/layout_activity_dashboard.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_dashboard.xml"
     },
     {
-        "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\drawable_bg_login_gradient.xml.flat",
-        "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\drawable\\bg_login_gradient.xml"
+        "merged": "com.idcard.app-debug-32:/layout_activity_student_list.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_student_list.xml"
     },
     {
-        "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\layout_activity_login.xml.flat",
-        "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\layout\\activity_login.xml"
-    },
-    {
-        "merged": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-debug-32:\\drawable_bg_glass_card.xml.flat",
-        "source": "C:\\Users\\ujjwa\\.gradle\\daemon\\9.0.0\\com.idcard.app-main-34:\\drawable\\bg_glass_card.xml"
+        "merged": "com.idcard.app-debug-32:/drawable_bg_login_gradient.xml.flat",
+        "source": "com.idcard.app-main-34:/drawable/bg_login_gradient.xml"
     }
 ]

@@ -57,6 +57,8 @@ function ensureSchema(PDO $pdo): void {
         if (!in_array('unique_id', $stuCols)) {
             $pdo->exec("ALTER TABLE `students` ADD COLUMN `unique_id` VARCHAR(40) DEFAULT NULL");
         }
+        // Ensure photo_path is LONGTEXT so Base64 data URIs persist across Render redeploys
+        $pdo->exec("ALTER TABLE `students` MODIFY COLUMN `photo_path` LONGTEXT DEFAULT NULL");
 
         $count = (int)$pdo->query("SELECT COUNT(*) FROM `backgrounds` WHERE `is_default` = 1")->fetchColumn();
         if ($count < 40) {
@@ -86,36 +88,21 @@ function getAllIdCardFields(): array {
 }
 
 function saveStudentPhoto(?string $base64OrEmpty, array $fileArray = []): ?string {
-    if (!is_dir(UPLOAD_DIR)) {
-        mkdir(UPLOAD_DIR, 0755, true);
-    }
-
+    // Store as Base64 Data URI directly in DB so photos NEVER vanish on Render ephemeral filesystem!
     if (!empty($fileArray['tmp_name']) && is_uploaded_file($fileArray['tmp_name'])) {
-        $ext = strtolower(pathinfo($fileArray['name'], PATHINFO_EXTENSION)) ?: 'jpg';
-        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp'])) {
-            $ext = 'jpg';
-        }
-        $filename = 'stu_' . uniqid('', true) . '.' . $ext;
-        $dest = UPLOAD_DIR . $filename;
-        if (move_uploaded_file($fileArray['tmp_name'], $dest)) {
-            return UPLOAD_URL . $filename;
+        $ext = strtolower(pathinfo($fileArray['name'], PATHINFO_EXTENSION)) ?: 'jpeg';
+        if ($ext === 'jpg') $ext = 'jpeg';
+        $raw = file_get_contents($fileArray['tmp_name']);
+        if ($raw !== false) {
+            return 'data:image/' . $ext . ';base64,' . base64_encode($raw);
         }
     }
 
     if (!empty($base64OrEmpty)) {
-        if (preg_match('/^data:image\/(\w+);base64,/', $base64OrEmpty, $type)) {
-            $data = substr($base64OrEmpty, strpos($base64OrEmpty, ',') + 1);
-            $ext = strtolower($type[1]);
-        } else {
-            $data = $base64OrEmpty;
-            $ext = 'jpg';
+        if (preg_match('/^data:image\/(\w+);base64,/', $base64OrEmpty)) {
+            return $base64OrEmpty;
         }
-        $decoded = base64_decode($data);
-        if ($decoded !== false) {
-            $filename = 'stu_' . uniqid('', true) . '.' . $ext;
-            file_put_contents(UPLOAD_DIR . $filename, $decoded);
-            return UPLOAD_URL . $filename;
-        }
+        return 'data:image/jpeg;base64,' . $base64OrEmpty;
     }
 
     return null;

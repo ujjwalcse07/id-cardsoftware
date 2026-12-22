@@ -48,6 +48,14 @@ $allFields = getAllIdCardFields();
                             </select>
                         </div>
                         <div>
+                            <label style="font-size:0.85rem; font-weight:600;">Sort</label>
+                            <select id="sortStudents" class="form-control" onchange="renderStudentsTable()">
+                                <option value="newest">Newest First</option>
+                                <option value="name">Name (A-Z)</option>
+                                <option value="roll">Roll Number</option>
+                            </select>
+                        </div>
+                        <div>
                             <label style="font-size:0.85rem; font-weight:600;">Search</label>
                             <input type="text" id="searchStudent" class="form-control" placeholder="Name, Roll, Mobile..." oninput="loadStudents()">
                         </div>
@@ -65,6 +73,7 @@ $allFields = getAllIdCardFields();
                     <table>
                         <thead>
                             <tr>
+                                <th><input type="checkbox" id="selectAllCb" onchange="toggleAllStudents(this.checked)"></th>
                                 <th>Photo</th>
                                 <th>Name</th>
                                 <th>School</th>
@@ -232,6 +241,7 @@ $allFields = getAllIdCardFields();
 
 <script>
     let studentsCache = [];
+    let schoolsCache = [];
 
     function switchSection(sec) {
         ['students', 'schools', 'operators'].forEach(s => {
@@ -261,16 +271,26 @@ $allFields = getAllIdCardFields();
         const res = await fetch(`api/students.php?school_id=${schoolId}&status=${status}&search=${search}`);
         const data = await res.json();
         studentsCache = data.students || [];
+        renderStudentsTable();
+    }
+
+    function renderStudentsTable() {
+        const sortBy = document.getElementById('sortStudents').value;
+        const list = [...studentsCache];
+        if (sortBy === 'name') list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        if (sortBy === 'roll') list.sort((a, b) => (a.roll_number || '').localeCompare(b.roll_number || ''));
+
         const tbody = document.getElementById('studentsBody');
         tbody.innerHTML = '';
-        studentsCache.forEach(st => {
+        list.forEach(st => {
             const img = st.photo_path ? `<img src="${esc(st.photo_path)}" class="student-thumb">` : 'No Photo';
             const badge = st.is_verified == 1
                 ? '<span class="badge badge-blue">Verified</span>'
                 : '<span class="badge badge-red">Pending</span>';
             tbody.innerHTML += `<tr>
+                <td><input type="checkbox" class="stu-cb" value="${st.id}"></td>
                 <td>${img}</td>
-                <td><strong>${esc(st.name)}</strong></td>
+                <td><strong>${esc(st.name)}</strong><br><small style="color:var(--red-accent);">${esc(st.unique_id || '')}</small></td>
                 <td>${esc(st.school_name)}</td>
                 <td>${esc(st.father_name || '-')}</td>
                 <td>${esc(st.class_section || '-')} / ${esc(st.roll_number || '-')}</td>
@@ -285,6 +305,21 @@ $allFields = getAllIdCardFields();
                 </td>
             </tr>`;
         });
+    }
+
+    function toggleAllStudents(checked) {
+        document.querySelectorAll('.stu-cb').forEach(cb => cb.checked = checked);
+    }
+
+    function getExportParams() {
+        const selectedIds = Array.from(document.querySelectorAll('.stu-cb:checked')).map(cb => cb.value);
+        if (selectedIds.length > 0) {
+            return 'ids=' + encodeURIComponent(selectedIds.join(','));
+        }
+        const schoolId = document.getElementById('filterSchool').value;
+        const status = document.getElementById('filterStatus').value;
+        const search = encodeURIComponent(document.getElementById('searchStudent').value);
+        return `school_id=${schoolId}&status=${status}&search=${search}`;
     }
 
     function openStudentModal(id) {
@@ -369,11 +404,11 @@ $allFields = getAllIdCardFields();
     }
 
     function exportExcel() {
-        window.location.href = 'export_excel.php?school_id=' + document.getElementById('filterSchool').value;
+        window.location.href = 'export_excel.php?' + getExportParams();
     }
 
     function exportPDF() {
-        window.open('export_pdf.php?school_id=' + document.getElementById('filterSchool').value, '_blank');
+        window.open('export_pdf.php?' + getExportParams(), '_blank');
     }
 
     function addCustomField() {
@@ -391,17 +426,41 @@ $allFields = getAllIdCardFields();
     async function loadSchools() {
         const res = await fetch('api/schools.php');
         const data = await res.json();
+        schoolsCache = data.schools || [];
         const tbody = document.getElementById('schoolsBody');
         tbody.innerHTML = '';
-        (data.schools || []).forEach(s => {
+        schoolsCache.forEach(s => {
             tbody.innerHTML += `<tr>
-                <td><strong>${esc(s.name)}</strong></td>
+                <td><strong>${esc(s.name)}</strong><br><small style="color:var(--blue-primary);">${esc(s.school_code || '')}</small></td>
                 <td>${esc(s.address)}</td>
                 <td>${s.total_students}</td>
                 <td>${s.verified_students}</td>
-                <td><button class="btn btn-red btn-sm" onclick="deleteSchool(${s.id})">Delete</button></td>
+                <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-blue btn-sm" onclick="viewSchoolStudents(${s.id})">Students</button>
+                    <button class="btn btn-black btn-sm" onclick="editSchool(${s.id})">Edit</button>
+                    <button class="btn btn-red btn-sm" onclick="deleteSchool(${s.id})">Delete</button>
+                </td>
             </tr>`;
         });
+    }
+
+    function editSchool(id) {
+        const s = schoolsCache.find(x => x.id == id);
+        if (!s) return;
+        document.getElementById('schoolId').value = s.id;
+        document.getElementById('schoolName').value = s.name || '';
+        document.getElementById('schoolCode').value = s.school_code || '';
+        document.getElementById('schoolPhone').value = s.contact_phone || '';
+        document.getElementById('schoolAddress').value = s.address || '';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function viewSchoolStudents(id) {
+        switchSection('students');
+        setTimeout(() => {
+            document.getElementById('filterSchool').value = id;
+            loadStudents();
+        }, 150);
     }
 
     document.getElementById('schoolForm').addEventListener('submit', async (e) => {

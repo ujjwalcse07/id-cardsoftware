@@ -81,7 +81,7 @@ public class AddStudentActivity extends AppCompatActivity {
         if (studentId > 0) {
             tvTitle.setText("Edit Student #" + studentId);
             etName.setText(getIntent().getStringExtra("name"));
-            etDob.setText(getIntent().getStringExtra("dob"));
+            etDob.setText(toDisplayDob(getIntent().getStringExtra("dob")));
             etFather.setText(getIntent().getStringExtra("father_name"));
             etMother.setText(getIntent().getStringExtra("mother_name"));
             etClass.setText(getIntent().getStringExtra("class_section"));
@@ -95,6 +95,8 @@ public class AddStudentActivity extends AppCompatActivity {
                 loadRemotePhoto(photoPath);
             }
         }
+
+        etDob.setOnClickListener(v -> showDatePicker());
 
         btnCamera.setOnClickListener(v -> {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
@@ -112,7 +114,42 @@ public class AddStudentActivity extends AppCompatActivity {
         cameraLauncher.launch(intent);
     }
 
+    private void showDatePicker() {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        new android.app.DatePickerDialog(this, (view, year, month, day) -> {
+            String formatted = String.format(java.util.Locale.US, "%02d-%02d-%04d", day, month + 1, year);
+            etDob.setText(formatted);
+        }, cal.get(java.util.Calendar.YEAR) - 10, cal.get(java.util.Calendar.MONTH), cal.get(java.util.Calendar.DAY_OF_MONTH)).show();
+    }
+
+    private String toDisplayDob(String dbDob) {
+        if (dbDob == null || dbDob.isEmpty() || dbDob.equals("null")) return "";
+        String[] parts = dbDob.split("-");
+        if (parts.length == 3 && parts[0].length() == 4) {
+            return parts[2] + "-" + parts[1] + "-" + parts[0];
+        }
+        return dbDob;
+    }
+
+    private String toDbDob(String dispDob) {
+        if (dispDob == null || dispDob.isEmpty()) return "";
+        String[] parts = dispDob.split("-");
+        if (parts.length == 3 && parts[2].length() == 4) {
+            return parts[2] + "-" + parts[1] + "-" + parts[0];
+        }
+        return dispDob;
+    }
+
     private void loadRemotePhoto(String photoPath) {
+        if (photoPath.startsWith("data:image")) {
+            try {
+                String b64 = photoPath.substring(photoPath.indexOf(",") + 1);
+                byte[] decoded = Base64.decode(b64, Base64.DEFAULT);
+                Bitmap bmp = android.graphics.BitmapFactory.decodeByteArray(decoded, 0, decoded.length);
+                if (bmp != null) ivPhoto.setImageBitmap(bmp);
+            } catch (Exception ignored) {}
+            return;
+        }
         new Thread(() -> {
             try {
                 String rootUrl = ApiClient.BASE_URL.replace("/api/", "/");
@@ -153,7 +190,7 @@ public class AddStudentActivity extends AppCompatActivity {
             body.put("school_id", schoolId);
             body.put("operator_id", session.getUserId());
             body.put("name", name);
-            body.put("dob", dob);
+            body.put("dob", toDbDob(dob));
             body.put("father_name", father);
             body.put("mother_name", mother);
             body.put("class_section", cls);

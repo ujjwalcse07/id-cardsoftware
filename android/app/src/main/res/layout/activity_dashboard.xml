@@ -104,8 +104,37 @@
                 android:textColor="@color/red_accent"
                 android:textSize="36sp"
                 android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTodayBreakdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Verified: 0 | Pending: 0"
+                android:textColor="@color/blue_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvLast5Days"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                android:textColor="@color/black_text"
+                android:textSize="12sp" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRefreshOp"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginBottom="10dp"
+        android:backgroundTint="@color/red_accent"
+        android:text="↻ Refresh Stats"
+        android:textColor="@color/white"
+        app:cornerRadius="10dp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddStudent"

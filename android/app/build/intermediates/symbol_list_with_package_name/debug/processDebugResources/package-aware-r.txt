@@ -3506,7 +3506,9 @@ id south
 id spacer
 id special_effects_controller_view_tag
 id spinnerAdminSchool
+id spinnerFilterStatus
 id spinnerSchool
+id spinnerSort
 id spline
 id split_action_bar
 id spread
@@ -3577,6 +3579,10 @@ id triangle
 id tvAdminToday
 id tvAdminWelcome
 id tvFormTitle
+id tvStuMeta
+id tvStuName
+id tvStuStatus
+id tvStuUid
 id tvTodayCount
 id tvTotalReg
 id tvTotalVer
@@ -3739,6 +3745,7 @@ layout design_navigation_menu
 layout design_navigation_menu_item
 layout design_text_input_end_icon
 layout design_text_input_start_icon
+layout item_student
 layout m3_alert_dialog
 layout m3_alert_dialog_actions
 layout m3_alert_dialog_title

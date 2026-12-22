@@ -5,16 +5,38 @@ requireWebAuth('admin');
 $pdo = getDB();
 ensureSchema($pdo);
 $schoolId = isset($_GET['school_id']) ? (int)$_GET['school_id'] : 0;
+$status   = $_GET['status'] ?? '';
+$search   = trim($_GET['search'] ?? '');
+$idsRaw   = trim($_GET['ids'] ?? '');
+
+$where = [];
+$params = [];
+
+if ($idsRaw !== '') {
+    $idList = array_filter(array_map('intval', explode(',', $idsRaw)));
+    if ($idList) {
+        $placeholders = implode(',', array_fill(0, count($idList), '?'));
+        $where[] = "st.id IN ($placeholders)";
+        $params = array_merge($params, $idList);
+    }
+} else {
+    if ($schoolId > 0) { $where[] = "st.school_id = ?"; $params[] = $schoolId; }
+    if ($status === 'verified') $where[] = "st.is_verified = 1";
+    elseif ($status === 'pending') $where[] = "st.is_verified = 0";
+    if ($search !== '') {
+        $where[] = "(st.name LIKE ? OR st.roll_number LIKE ? OR st.mobile LIKE ? OR st.father_name LIKE ?)";
+        $like = "%$search%";
+        array_push($params, $like, $like, $like, $like);
+    }
+}
 
 $sql = "SELECT st.*, sc.name AS school_name, sc.address AS school_address, sc.school_code,
                sc.card_orientation, sc.card_layout, bg.image_data AS bg_image
         FROM students st
         JOIN schools sc ON sc.id = st.school_id
         LEFT JOIN backgrounds bg ON bg.id = sc.background_id";
-$params = [];
-if ($schoolId > 0) {
-    $sql .= " WHERE st.school_id = ?";
-    $params[] = $schoolId;
+if ($where) {
+    $sql .= " WHERE " . implode(" AND ", $where);
 }
 $sql .= " ORDER BY st.id DESC";
 

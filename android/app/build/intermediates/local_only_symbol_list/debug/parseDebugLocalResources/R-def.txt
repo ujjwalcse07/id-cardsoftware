@@ -35,10 +35,16 @@ id etUsername
 id ivStudentPhoto
 id lvStudents
 id spinnerAdminSchool
+id spinnerFilterStatus
 id spinnerSchool
+id spinnerSort
 id tvAdminToday
 id tvAdminWelcome
 id tvFormTitle
+id tvStuMeta
+id tvStuName
+id tvStuStatus
+id tvStuUid
 id tvTodayCount
 id tvTotalReg
 id tvTotalVer
@@ -48,4 +54,5 @@ layout activity_admin_dashboard
 layout activity_dashboard
 layout activity_login
 layout activity_student_list
+layout item_student
 style Theme.IDCardApp

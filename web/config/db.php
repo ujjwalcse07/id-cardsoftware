@@ -9,7 +9,7 @@ define('DB_NAME', 'defaultdb');
 define('DB_USER', 'avnadmin');
 define('DB_PASS', 'AVNS_PwFtd4H5dr9tAxx_73_');
 
-define('APP_NAME', 'ID Card Portal');
+define('APP_NAME', 'Apna ID Software');
 define('UPLOAD_DIR', __DIR__ . '/../uploads/photos/');
 define('UPLOAD_URL', 'uploads/photos/');
 

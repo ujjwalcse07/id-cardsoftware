@@ -28,6 +28,7 @@
         android:extractNativeLibs="false"
         android:label="ID Card Portal"
         android:supportsRtl="true"
+        android:testOnly="true"
         android:theme="@style/Theme.IDCardApp"
         android:usesCleartextTraffic="true" >
         <activity

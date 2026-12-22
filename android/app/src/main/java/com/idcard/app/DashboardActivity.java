@@ -19,7 +19,7 @@ import java.util.List;
 public class DashboardActivity extends AppCompatActivity {
     private SessionManager session;
     private Spinner spinnerSchool;
-    private TextView tvTodayCount;
+    private TextView tvTodayCount, tvTodayBreakdown, tvLast5Days;
     private final List<Integer> schoolIds = new ArrayList<>();
     private final List<String> schoolNames = new ArrayList<>();
 
@@ -35,9 +35,17 @@ public class DashboardActivity extends AppCompatActivity {
 
         spinnerSchool = findViewById(R.id.spinnerSchool);
         tvTodayCount = findViewById(R.id.tvTodayCount);
+        tvTodayBreakdown = findViewById(R.id.tvTodayBreakdown);
+        tvLast5Days = findViewById(R.id.tvLast5Days);
         Button btnAddStudent = findViewById(R.id.btnAddStudent);
         Button btnViewStudents = findViewById(R.id.btnViewStudents);
+        Button btnRefreshOp = findViewById(R.id.btnRefreshOp);
         Button btnLogout = findViewById(R.id.btnLogout);
+
+        btnRefreshOp.setOnClickListener(v -> {
+            loadSchools();
+            loadTodayCount();
+        });
 
         btnLogout.setOnClickListener(v -> {
             session.clear();
@@ -119,6 +127,23 @@ public class DashboardActivity extends AppCompatActivity {
                         tvTodayCount.setText(String.valueOf(totalToday));
                     } else {
                         tvTodayCount.setText(String.valueOf(response.optInt("my_today_count", 0)));
+                        int ver = response.optInt("my_today_verified", 0);
+                        int pen = response.optInt("my_today_pending", 0);
+                        tvTodayBreakdown.setText("Verified: " + ver + " | Pending: " + pen);
+
+                        JSONArray days = response.optJSONArray("my_last_5_days");
+                        StringBuilder sb = new StringBuilder();
+                        if (days != null && days.length() > 0) {
+                            sb.append("Last 5 Days:\n");
+                            for (int i = 0; i < days.length(); i++) {
+                                JSONObject d = days.optJSONObject(i);
+                                sb.append(d.optString("entry_date"))
+                                  .append(" → Total: ").append(d.optInt("total"))
+                                  .append(" (V: ").append(d.optInt("verified"))
+                                  .append(", P: ").append(d.optInt("pending")).append(")\n");
+                            }
+                        }
+                        tvLast5Days.setText(sb.toString().trim());
                     }
                 }
             }
