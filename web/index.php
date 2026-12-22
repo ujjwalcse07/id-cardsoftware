@@ -44,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apna ID Software — Smart School &amp; College ID Card Solution</title>
+    <?php include __DIR__ . '/includes/meta_head.php'; ?>
     <link rel="stylesheet" href="assets/css/style.css">
     <style>
         .hero {
@@ -112,6 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
         <div class="nav-right">
             <a href="#features" style="color:#1E3A8A; text-decoration:none; font-weight:600;">Features</a>
+            <a href="download.php" style="color:#1E3A8A; text-decoration:none; font-weight:600;">Download App</a>
             <a href="javascript:void(0)" onclick="openInfoModal('contactModal')" style="color:#1E3A8A; text-decoration:none; font-weight:600;">Contact</a>
             <button class="btn btn-red" onclick="openLoginModal()">Portal Login</button>
         </div>
@@ -126,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </p>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
             <button class="btn btn-red" style="padding:13px 28px; font-size:1rem;" onclick="openLoginModal()">Sign In to Portal</button>
-            <a href="#features" class="btn btn-cream" style="padding:13px 24px; font-size:1rem;">Explore Features</a>
+            <a href="download.php" class="btn btn-cream" style="padding:13px 24px; font-size:1rem;">📱 Download Android App</a>
         </div>
     </section>
 
