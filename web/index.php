@@ -9,12 +9,18 @@ if (!empty($_SESSION['user'])) {
 
 $error = '';
 $openLogin = false;
+$loginRoleMode = $_POST['login_role'] ?? 'operator';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $openLogin = true;
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
+    $captchaInput = trim($_POST['captcha_ans'] ?? '');
+    $expectedAns = (string)($_SESSION['captcha_ans'] ?? '');
 
-    if ($username !== '' && $password !== '') {
+    if ($expectedAns === '' || $captchaInput !== $expectedAns) {
+        $error = 'Incorrect security captcha answer. Please try again.';
+    } elseif ($username !== '' && $password !== '') {
         $pdo = getDB();
         ensureSchema($pdo);
         $stmt = $pdo->prepare("SELECT id, name, username, password_hash, role, phone, is_active FROM users WHERE username = ? LIMIT 1");
@@ -37,6 +43,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Please enter both username and password.';
     }
 }
+
+$capA = random_int(1, 9);
+$capB = random_int(1, 9);
+$_SESSION['captcha_ans'] = $capA + $capB;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -164,32 +174,71 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 
-    <!-- Login Modal -->
+    <!-- Split-Card Login Modal -->
     <div id="loginModal" class="modal-backdrop <?= $openLogin ? '' : 'hidden' ?>">
-        <div class="modal-box" style="max-width:420px; border-top:6px solid var(--blue-primary);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <h2 style="color:var(--blue-primary);">Portal Sign In</h2>
-                <button class="btn btn-cream btn-sm" onclick="closeLoginModal()">✕</button>
+        <div class="modal-box" style="max-width:780px; padding:0; overflow:hidden; display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); border-radius:18px;">
+            <!-- Left Blue Panel -->
+            <div style="background:linear-gradient(155deg, #1E3A8A 0%, #2563EB 100%); color:#fff; padding:32px 26px; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                    <span id="portalBadge" style="display:inline-block; background:rgba(255,255,255,0.18); padding:5px 12px; border-radius:20px; font-size:0.75rem; font-weight:700; letter-spacing:0.6px; margin-bottom:18px;">
+                        <?= $loginRoleMode === 'admin' ? '🛡️ ADMIN PORTAL' : '🪪 OPERATOR PORTAL' ?>
+                    </span>
+                    <h2 style="font-size:1.7rem; font-weight:800; line-height:1.2; margin-bottom:12px;">Welcome Back to Apna ID Software</h2>
+                    <p style="font-size:0.9rem; color:#DBEAFE; line-height:1.6;">
+                        Manage schools, capture student photos, design custom cards, and export print-ready PDFs effortlessly.
+                    </p>
+                </div>
+                <div style="margin-top:24px; display:flex; flex-direction:column; gap:10px;">
+                    <div style="background:rgba(255,255,255,0.12); padding:10px 14px; border-radius:10px; font-size:0.84rem;">
+                        ✨ 40+ Landscape &amp; Portrait Designs
+                    </div>
+                    <div style="background:rgba(255,255,255,0.12); padding:10px 14px; border-radius:10px; font-size:0.84rem;">
+                        ⚡ 1-Click PDF &amp; QR Verification Export
+                    </div>
+                </div>
             </div>
-            <p style="color:var(--muted-text); font-size:0.88rem; margin-bottom:16px;">Login as Admin or Operator</p>
 
-            <?php if ($error): ?>
-                <div style="background:#FEE2E2; color:#DC2626; padding:10px; border-radius:8px; margin-bottom:14px; font-size:0.9rem;">
-                    <?= htmlspecialchars($error) ?>
-                </div>
-            <?php endif; ?>
+            <!-- Right Cream/White Form Panel -->
+            <div style="background:#FAF7F2; padding:30px 28px; position:relative;">
+                <button class="btn btn-cream btn-sm" onclick="closeLoginModal()" style="position:absolute; top:14px; right:14px;">✕</button>
+                <h2 style="color:var(--black-text); font-size:1.5rem; margin-bottom:4px;">
+                    Sign in to <span id="portalTitleSpan" style="color:var(--blue-light);"><?= $loginRoleMode === 'admin' ? 'Admin' : 'Operator' ?></span> account
+                </h2>
+                <p style="color:var(--muted-text); font-size:0.85rem; margin-bottom:18px;">Enter your registered ID and password.</p>
 
-            <form method="POST">
-                <div class="form-group">
-                    <label>Username / Operator ID</label>
-                    <input type="text" name="username" class="form-control" required placeholder="e.g. admin or operator1">
+                <?php if ($error): ?>
+                    <div style="background:#FEE2E2; color:#DC2626; padding:10px; border-radius:8px; margin-bottom:14px; font-size:0.88rem;">
+                        <?= htmlspecialchars($error) ?>
+                    </div>
+                <?php endif; ?>
+
+                <form method="POST">
+                    <input type="hidden" name="login_role" id="loginRoleInput" value="<?= htmlspecialchars($loginRoleMode) ?>">
+                    <div class="form-group">
+                        <label style="font-size:0.78rem; letter-spacing:0.5px; color:var(--muted-text);">USERNAME / ID</label>
+                        <input type="text" name="username" class="form-control" required placeholder="e.g. operator1 or admin">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size:0.78rem; letter-spacing:0.5px; color:var(--muted-text);">PASSWORD</label>
+                        <input type="password" name="password" class="form-control" required placeholder="Enter password">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size:0.78rem; letter-spacing:0.5px; color:var(--muted-text);">
+                            SECURITY CAPTCHA: <strong style="color:var(--red-accent); font-size:0.95rem;"><?= $capA ?> + <?= $capB ?> = ?</strong>
+                        </label>
+                        <input type="number" name="captcha_ans" class="form-control" required placeholder="Enter sum (e.g. <?= $capA + $capB ?>)">
+                    </div>
+                    <button type="submit" class="btn btn-blue" style="width:100%; margin-top:6px; padding:12px; background:linear-gradient(90deg, #1E3A8A, #2563EB);">
+                        Log in to Dashboard →
+                    </button>
+                </form>
+
+                <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border-color); text-align:center;">
+                    <a href="javascript:void(0)" id="switchRoleLink" onclick="toggleLoginRole()" style="color:var(--blue-primary); font-weight:600; font-size:0.88rem; text-decoration:none;">
+                        <?= $loginRoleMode === 'admin' ? '🪪 Operator? Login here →' : '🔒 Admin? Login here →' ?>
+                    </a>
                 </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" class="form-control" required placeholder="Enter password">
-                </div>
-                <button type="submit" class="btn btn-blue" style="width:100%; margin-top:8px; padding:12px;">Login</button>
-            </form>
+            </div>
         </div>
     </div>
 
@@ -269,9 +318,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h4 style="margin-bottom:8px; color:#FFFFFF;">Connect With Us</h4>
                 <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap; font-size:0.9rem;">
                     <a href="https://easyuverse.shop" target="_blank" rel="noopener">Website</a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
-                    <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://instagram.com/ujjwal_mehta_1" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.youtube.com/@ujjwalmehta1" target="_blank" rel="noopener">YouTube</a>
                 </div>
             </div>
             <div style="text-align:right;">
@@ -297,6 +345,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
         function openInfoModal(id) { document.getElementById(id).classList.remove('hidden'); }
         function closeInfoModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function toggleLoginRole() {
+            const inp = document.getElementById('loginRoleInput');
+            const isNowAdmin = inp.value !== 'admin';
+            inp.value = isNowAdmin ? 'admin' : 'operator';
+            document.getElementById('portalBadge').innerText = isNowAdmin ? '🛡️ ADMIN PORTAL' : '🪪 OPERATOR PORTAL';
+            document.getElementById('portalTitleSpan').innerText = isNowAdmin ? 'Admin' : 'Operator';
+            document.getElementById('switchRoleLink').innerText = isNowAdmin ? '🪪 Operator? Login here →' : '🔒 Admin? Login here →';
+        }
     </script>
 </body>
 </html>
