@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/helpers.php';
 
 // TODO: Replace this with your GitHub Releases / raw APK download link
-$APK_DOWNLOAD_URL = 'https://github.com/ujjwalcse07/id-cardsoftware/raw/main/android/app/build/outputs/apk/debug/app-debug.apk';
+$APK_DOWNLOAD_URL = 'https://github.com/ujjwalcse07/id-cardsoftware/raw/main/web/downloads/Apna-ID-Software.apk';
 $APP_VERSION = 'v2.0.0';
 $APP_SIZE    = '5.4 MB';
 ?>
