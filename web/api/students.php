@@ -5,6 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     jsonResponse(['status' => 'ok']);
 }
 
+try {
 $pdo = getDB();
 $method = $_SERVER['REQUEST_METHOD'];
 
@@ -118,3 +119,6 @@ if ($method === 'DELETE') {
 }
 
 jsonResponse(['success' => false, 'message' => 'Method not allowed'], 405);
+} catch (Throwable $e) {
+    jsonResponse(['success' => false, 'message' => 'Server Error: ' . $e->getMessage()], 500);
+}
