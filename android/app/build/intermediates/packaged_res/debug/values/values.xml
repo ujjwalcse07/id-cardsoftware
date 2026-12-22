@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black_text">#111827</color>
+    <color name="blue_light">#2563EB</color>
+    <color name="blue_primary">#1E3A8A</color>
+    <color name="cream_bg">#FDFBF7</color>
+    <color name="cream_card">#F5EFE6</color>
+    <color name="red_accent">#DC2626</color>
+    <color name="white">#FFFFFF</color>
+    <style name="Theme.IDCardApp" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/blue_primary</item>
+        <item name="colorPrimaryVariant">@color/blue_light</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/red_accent</item>
+        <item name="android:windowBackground">@color/cream_bg</item>
+        <item name="android:textColor">@color/black_text</item>
+    </style>
+</resources>

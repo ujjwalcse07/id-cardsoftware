@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.idcard.app-merged_res-32:/layout_activity_student_list.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_student_list.xml"
+    },
+    {
+        "merged": "com.idcard.app-merged_res-32:/layout_activity_dashboard.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_dashboard.xml"
+    },
+    {
+        "merged": "com.idcard.app-merged_res-32:/layout_activity_add_student.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_add_student.xml"
+    },
+    {
+        "merged": "com.idcard.app-merged_res-32:/layout_activity_login.xml.flat",
+        "source": "com.idcard.app-main-34:/layout/activity_login.xml"
+    }
+]
