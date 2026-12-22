@@ -222,17 +222,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <!-- Contact Modal -->
     <div id="contactModal" class="modal-backdrop hidden">
-        <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <h3 style="color:var(--blue-primary);">Contact Us</h3>
+        <div class="modal-box" style="max-width:480px; border-top:5px solid var(--blue-primary);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <h3 style="color:var(--blue-primary);">Support &amp; Developer Contact</h3>
                 <button class="btn btn-cream btn-sm" onclick="closeInfoModal('contactModal')">✕</button>
             </div>
-            <p style="font-size:0.95rem; line-height:1.8;">
-                <strong>Support Team:</strong> EasyUVerse Team<br>
-                <strong>Website:</strong> <a href="https://easyuverse.shop" target="_blank">easyuverse.shop</a><br>
-                <strong>Developer Portfolio:</strong> <a href="https://ujjwalmehta.in" target="_blank">ujjwalmehta.in</a><br>
-                <strong>Email:</strong> support@easyuverse.shop
-            </p>
+
+            <div style="background:var(--cream-bg); padding:14px; border-radius:10px; margin-bottom:14px; border:1px solid var(--border-color);">
+                <div style="font-weight:700; color:var(--red-accent); margin-bottom:8px; font-size:0.9rem;">SUPPORT TEAM</div>
+                <div style="margin-bottom:8px; font-size:0.94rem;"><strong>Contact Name:</strong> Ujjwal Mehta</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                    <a href="https://wa.me/919241034816" target="_blank" rel="noopener" class="btn btn-blue btn-sm" style="text-decoration:none;">
+                        💬 WhatsApp: 9241034816
+                    </a>
+                    <a href="mailto:ujjwalmehta.in@gmail.com" class="btn btn-cream btn-sm" style="text-decoration:none;">
+                        ✉️ ujjwalmehta.in@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div style="background:var(--cream-bg); padding:14px; border-radius:10px; border:1px solid var(--border-color);">
+                <div style="font-weight:700; color:var(--blue-primary); margin-bottom:8px; font-size:0.9rem;">DEVELOPER &amp; TEAM</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="https://ujjwalmehta.in" target="_blank" rel="noopener" class="btn btn-black btn-sm" style="text-decoration:none;">
+                        🌐 Portfolio: ujjwalmehta.in
+                    </a>
+                    <a href="https://easyuverse.shop" target="_blank" rel="noopener" class="btn btn-red btn-sm" style="text-decoration:none;">
+                        🚀 Team: easyuverse.shop
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 
